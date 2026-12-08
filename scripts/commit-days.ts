@@ -21,7 +21,7 @@ import {
   type Cluster,
 } from "@solana/web3.js";
 import type { Dataset } from "../src/lib/dataset-types.ts";
-import type { Outcome } from "../src/lib/features.ts";
+import { buildPuzzlePool } from "../src/lib/puzzle-pool.ts";
 import {
   commitmentHash,
   commitmentMemo,
@@ -29,7 +29,6 @@ import {
   dayNumber,
   daySalt,
   puzzleIds,
-  type PoolByOutcome,
 } from "../src/lib/puzzles.ts";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
@@ -57,9 +56,7 @@ const MEMO = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr";
 
 const dataset = JSON.parse(readFileSync(join("data", "dataset.json"), "utf8")) as Dataset;
 const byId = new Map(dataset.tokens.map((t) => [t.id, t]));
-const pool: PoolByOutcome = { rug: [], neither: [], rocket: [] };
-for (const t of dataset.tokens) pool[t.outcome].push(t.id);
-for (const o of Object.keys(pool) as Outcome[]) pool[o].sort();
+const pool = buildPuzzlePool(dataset.tokens);
 
 const logFile = join("data", "commitments.json");
 const log: Record<string, { signature: string; cluster: string; postedAt: string; hash: string }> = existsSync(logFile)

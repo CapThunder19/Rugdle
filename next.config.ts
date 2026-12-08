@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     "/api/**": ["./data/dataset.json", "./data/commitments.json"],
   },
   images: { unoptimized: true },
+  devIndicators: false,
 };
 
 export default nextConfig;

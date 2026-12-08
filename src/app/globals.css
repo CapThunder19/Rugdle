@@ -475,3 +475,6 @@ button { font: inherit; }
   .stats { gap: 16px; }
   .lock-tile { width: 46px; }
 }
+
+/* Twins thumbnails are too small for chart labels */
+.twin .chart text { display: none; }

@@ -159,7 +159,9 @@ async function main() {
     }
   });
   await Promise.all(workers);
-  console.log(`\nDone. ${done - failed} tokens saved to ${TOKENS}, ${failed} failed, ${calls} API calls.`);
+  console.log(
+    `\nDone. ${done - failed} tokens processed (${outOfWindow} older tokens skipped), ${failed} failed, ${calls} API calls.`,
+  );
 }
 
 main().catch((e) => {

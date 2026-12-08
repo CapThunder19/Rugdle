@@ -10,6 +10,11 @@ Built for **Long Tail: a CoinGecko API Hackathon on Solana** · Consumer Apps tr
 
 </div>
 
+<p align="center">
+  <img src="docs/screenshots/play.png" width="49%" alt="A token frozen 48 hours after launch" />
+  <img src="docs/screenshots/reveal.png" width="49%" alt="The reveal: what actually happened" />
+</p>
+
 ---
 
 ## The problem

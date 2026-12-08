@@ -73,7 +73,7 @@ for (const f of files) {
 }
 
 const stats = computeStats(tokens.map((t) => t.features));
-const radius = calibrateRadius(tokens.map((t) => vectorize(t.features, stats)));
+const radius = calibrateRadius(tokens.map((t) => vectorize(t.features, stats)), 100);
 const counts = { rocket: 0, rug: 0, neither: 0 };
 for (const t of tokens) counts[t.outcome]++;
 

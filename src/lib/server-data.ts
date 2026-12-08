@@ -16,6 +16,7 @@ import {
   type PoolByOutcome,
 } from "./puzzles.ts";
 import { computeClassMeans, type ClassMeans } from "./tells.ts";
+import { buildPuzzlePool } from "./puzzle-pool.ts";
 
 let cache: { dataset: Dataset; byId: Map<string, DatasetToken>; pool: PoolByOutcome; means: ClassMeans } | null = null;
 
@@ -32,9 +33,7 @@ export function loadData() {
   }
   const dataset = JSON.parse(readFileSync(file, "utf8")) as Dataset;
   const byId = new Map(dataset.tokens.map((t) => [t.id, t]));
-  const pool: PoolByOutcome = { rug: [], neither: [], rocket: [] };
-  for (const t of dataset.tokens) pool[t.outcome].push(t.id);
-  for (const o of Object.keys(pool) as Outcome[]) pool[o].sort();
+  const pool = buildPuzzlePool(dataset.tokens);
   cache = { dataset, byId, pool, means: computeClassMeans(dataset.tokens) };
   return cache;
 }

@@ -45,3 +45,6 @@ next-env.d.ts
 
 # local data cache (raw API responses)
 /data/raw/
+
+# private notes
+FINAL-STEPS.md

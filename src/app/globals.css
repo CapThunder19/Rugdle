@@ -218,3 +218,11 @@ h1, h2, h3 { margin: 0; line-height: 1.2; }
 .twin { display: flex; flex-direction: column; gap: 4px; color: var(--fg); padding: 8px; border-radius: 10px; border: 1px solid var(--border); }
 .twin:hover { text-decoration: none; border-color: #36405a; }
 .twin-name { font-weight: 600; }
+
+/* ---------- Prose pages ---------- */
+.prose .card h2 { font-size: 1.15rem; margin-bottom: 8px; }
+.prose .card p, .prose .card ol { margin: 8px 0; }
+.prose .card li { margin: 4px 0; }
+.prose table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.prose td { padding: 8px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+.prose td:first-child { white-space: nowrap; font-weight: 600; width: 120px; }

@@ -10,7 +10,9 @@
     "test": "node --test \"tests/*.test.ts\"",
     "data:probe": "node scripts/collect.ts --probe",
     "data:collect": "node scripts/collect.ts",
-    "data:build": "node scripts/build-dataset.ts"
+    "data:build": "node scripts/build-dataset.ts",
+    "commit:days": "node scripts/commit-days.ts",
+    "commit:keypair": "node scripts/commit-days.ts --new-keypair"
   },
   "dependencies": {
     "@solana/wallet-adapter-base": "^0.9.28",

@@ -4,7 +4,11 @@
  *   node scripts/collect.ts --probe      # day-1 check: does megafilter return dead pools?
  *   node scripts/collect.ts              # full collection (resumable, cached on disk)
  *
- * Options: --max-per-day=300  --holders-min=150  --dex=pump-fun
+ * Options: --max-per-day=200  --holders-min=150  --dex=<dex id, default: all dexes>
+ *
+ * Tokens that gain traction graduate from their launchpad and move to a new pool, so we search
+ * every DEX, then use each token's EARLIEST pool as its real launch. Old tokens that merely got a
+ * new pool are skipped because their earliest pool is outside the age window.
  *
  * Sampling is survivorship-free on purpose: we never filter on current volume or liquidity
  * (dead tokens have none). We filter on holder count, which does not drop when a token dies.
@@ -18,6 +22,7 @@ import {
   megafilterPools,
   poolHourlyCandles,
   tokenInfo,
+  tokenPools,
   type PoolSummary,
 } from "../src/lib/coingecko.ts";
 import { SNAPSHOT_HOURS, WINDOW_HOURS } from "../src/lib/features.ts";
@@ -31,9 +36,9 @@ const args = Object.fromEntries(
   }),
 );
 const PROBE = args.probe === "true";
-const MAX_PER_DAY = Number(args["max-per-day"] ?? 300);
+const MAX_PER_DAY = Number(args["max-per-day"] ?? 200);
 const HOLDERS_MIN = Number(args["holders-min"] ?? 150);
-const DEX = args.dex ?? "pump-fun";
+const DEX = args.dex ?? "";
 
 const RAW = join("data", "raw");
 const CACHE = join(RAW, "cache");
@@ -70,7 +75,7 @@ async function listLaunches(): Promise<PoolSummary[]> {
         minHours: start,
         maxHours: end,
         page,
-        dexes: DEX,
+        dexes: DEX || undefined,
         holderCountMin: HOLDERS_MIN,
       });
       if (pools.length === 0) break;
@@ -103,20 +108,39 @@ async function probe(pools: PoolSummary[]) {
   console.log(dead > 0 ? "\n✅ Dead pools are returned. Survivorship-free sampling works." : "\n⚠️  No dead pools seen. Check before continuing.");
 }
 
-async function enrich(pool: PoolSummary) {
-  const file = join(TOKENS, pool.tokenAddress + ".json");
-  if (existsSync(file)) return;
-  const info = await tokenInfo(get, pool.tokenAddress);
-  const holders = await holdersChart(get, pool.tokenAddress, "30");
-  const series = [await poolHourlyCandles(get, pool.poolAddress)];
-  if (info.migratedPoolAddress && info.migratedPoolAddress !== pool.poolAddress) {
-    series.push(await poolHourlyCandles(get, info.migratedPoolAddress));
+let outOfWindow = 0;
+
+async function enrich(candidate: PoolSummary) {
+  const token = candidate.tokenAddress;
+  const file = join(TOKENS, token + ".json");
+  const skipFile = join(TOKENS, token + ".skip");
+  if (existsSync(file) || existsSync(skipFile)) return;
+
+  // The earliest pool is the real launch (e.g. the pump.fun bonding curve before graduation).
+  const pools = await tokenPools(get, token);
+  const all = pools.length ? pools : [candidate];
+  const launch = all.reduce((a, b) => (a.createdAt <= b.createdAt ? a : b));
+  const ageH = (Date.now() / 1000 - launch.createdAt) / 3600;
+  if (ageH < MIN_AGE_H || ageH > MAX_AGE_H) {
+    outOfWindow++;
+    writeFileSync(skipFile, `launch age ${Math.round(ageH)}h`);
+    return;
   }
+
+  const info = await tokenInfo(get, token);
+  const holders = await holdersChart(get, token, "30");
+  // Launch pool + where trading moved (graduation pool, else the most liquid pool).
+  const poolAddrs = new Set([launch.poolAddress]);
+  if (info.migratedPoolAddress) poolAddrs.add(info.migratedPoolAddress);
+  else if (all[0]) poolAddrs.add(all[0].poolAddress);
+  const series = [];
+  for (const p of poolAddrs) series.push(await poolHourlyCandles(get, p));
+  const pool = { ...launch, supply: all.find((p) => p.supply)?.supply ?? null };
   writeFileSync(file, JSON.stringify({ pool, info, holders, series, collectedAt: Math.floor(Date.now() / 1000) }));
 }
 
 async function main() {
-  console.log(`Listing ${DEX} launches aged ${MIN_AGE_H}-${MAX_AGE_H}h with >= ${HOLDERS_MIN} holders...`);
+  console.log(`Listing ${DEX || "all-dex"} launches aged ${MIN_AGE_H}-${MAX_AGE_H}h with >= ${HOLDERS_MIN} holders...`);
   const pools = await listLaunches();
   if (PROBE) return probe(pools);
 

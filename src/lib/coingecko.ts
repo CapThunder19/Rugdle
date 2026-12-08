@@ -119,7 +119,6 @@ export async function megafilterPools(
     pool_created_hour_max: String(opts.maxHours),
     sort: "pool_created_at_desc",
     page: String(opts.page),
-    include_unknown_honeypot_tokens: "true",
   });
   if (opts.dexes) q.set("dexes", opts.dexes);
   if (opts.holderCountMin) q.set("holder_count_min", String(opts.holderCountMin));

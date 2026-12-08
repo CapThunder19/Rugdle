@@ -14,6 +14,10 @@ A daily guessing game built on real Solana token history, plus **Twins**: a chec
 
 **Long Tail: a CoinGecko API Hackathon on Solana** · Consumer Apps track
 
+### [▶ Play now at rugdle.vercel.app](https://rugdle.vercel.app)
+
+[Try the Blink](https://dial.to/?action=solana-action:https://rugdle.vercel.app/api/actions/play&cluster=devnet) · [Twins](https://rugdle.vercel.app/twins) · [Verify the answers](https://rugdle.vercel.app/verify)
+
 [Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Getting started](#getting-started) · [Architecture](#architecture)
 
 </div>
@@ -164,6 +168,8 @@ src/app/*               game, Twins, archive, verify, how it works
 ### Prerequisites
 - Node.js **24+**
 - A CoinGecko Pro API key (Analyst plan or above). It's needed only for Twins and for rebuilding the dataset; the daily game runs without one.
+
+The hosted version is at **[rugdle.vercel.app](https://rugdle.vercel.app)**. To run it locally:
 
 ### Install and run
 

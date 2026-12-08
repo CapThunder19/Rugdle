@@ -2,7 +2,10 @@
  * Posts each upcoming day's answer commitment to Solana as a memo, BEFORE the day starts.
  *
  *   node scripts/commit-days.ts --new-keypair     # create an authority wallet (prints the secret once)
- *   node scripts/commit-days.ts --days=14         # commit today + the next 13 days
+ *   node scripts/commit-days.ts --days=14         # commit the next 14 days, starting tomorrow
+ *
+ * Only days that haven't started yet are committed by default, so every posted hash really was
+ * fixed in advance. Pass --include-today to also commit today's (already running) puzzle.
  *
  * Needs data/dataset.json, PUZZLE_SECRET and AUTHORITY_SECRET_KEY. Writes data/commitments.json,
  * which the app shows next to every puzzle so players can check the answers were fixed in advance.
@@ -63,7 +66,7 @@ const log: Record<string, { signature: string; cluster: string; postedAt: string
   ? JSON.parse(readFileSync(logFile, "utf8"))
   : {};
 
-const first = dayNumber();
+const first = dayNumber() + (args.includes("--include-today") ? 0 : 1);
 console.log(`Authority ${authority.publicKey.toBase58()} on ${cluster}`);
 for (let day = first; day < first + days; day++) {
   const ids = puzzleIds(secret, pool, day);
@@ -88,4 +91,5 @@ for (let day = first; day < first + days; day++) {
   log[day] = { signature, cluster, postedAt: new Date().toISOString(), hash };
   writeFileSync(logFile, JSON.stringify(log, null, 2));
   console.log(`Day ${day}: committed ${hash.slice(0, 16)}… in ${signature}`);
+  await new Promise((r) => setTimeout(r, 3000)); // stay under public RPC rate limits
 }

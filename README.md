@@ -77,6 +77,8 @@ CoinGecko data is the whole product: every chart, fact, answer and Twins number 
 
 ## How Solana is used
 
+> Answer commitments for days **#9 to #29** are live on Solana devnet, posted from the game authority `FCD68N6bjCPn3SGVqmq7YiXbhekzm48HmwjQ8c9Y4KUq` before each day began. Signatures are in [`data/commitments.json`](data/commitments.json), and the in-app **Verify** page checks them.
+
 | Feature | How |
 |---|---|
 | Answer commitments | `scripts/commit-days.ts` posts `rugdle:v1:answers:<day>:<sha256>` with the Memo program **before** each day starts. After the day ends, `/api/commitment?day=N` publishes the preimage (token ids, answers, salt) so anyone can recompute the hash |

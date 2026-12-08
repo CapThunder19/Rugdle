@@ -73,7 +73,10 @@ export function findTell(f: Features, outcome: Outcome, stats: FeatureStats, mea
     const separation = (own - otherMean) / stats[k].std; // how this outcome differs on average
     const agreement = (v - otherMean) / stats[k].std; // whether this token leans the same way
     if (Math.sign(separation) !== Math.sign(agreement) || Math.abs(separation) < 0.15) continue;
-    const score = Math.abs(separation) * Math.min(Math.abs(agreement), 3);
+    if (Math.abs(agreement) < 0.3) continue; // the token must actually stand out on this signal
+    // Yes/no signals are blunt; prefer a measured one when there is one.
+    const weight = k === "graduated" ? 0.35 : 1;
+    const score = weight * Math.abs(separation) * Math.min(Math.abs(agreement), 3);
     if (!best || score > best.score) best = { k, score };
   }
   if (!best) return null;

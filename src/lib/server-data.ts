@@ -23,7 +23,8 @@ export class DataUnavailableError extends Error {}
 
 export function loadData() {
   if (cache) return cache;
-  const file = join(process.cwd(), "data", "dataset.json");
+  // RUGDLE_DATASET lets tests point the app at another dataset file.
+  const file = process.env.RUGDLE_DATASET || join(process.cwd(), "data", "dataset.json");
   if (!existsSync(file)) {
     throw new DataUnavailableError(
       "Dataset not built yet. Run `npm run data:collect` and `npm run data:build` (needs COINGECKO_API_KEY).",

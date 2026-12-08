@@ -30,6 +30,9 @@ export async function GET(req: Request) {
   const hit = cache.get(address);
   if (hit && Date.now() - hit.at < 10 * 60_000) return NextResponse.json(hit.body);
 
+  if (!process.env.COINGECKO_API_KEY) {
+    return NextResponse.json({ error: "Twins needs a CoinGecko API key on the server (COINGECKO_API_KEY)." }, { status: 503 });
+  }
   try {
     const { dataset } = loadData();
     fetcher ??= createFetcher(process.env.COINGECKO_API_KEY ?? "", 300);
@@ -120,7 +123,7 @@ export async function GET(req: Request) {
     if (e instanceof CoinGeckoError && e.status === 404) {
       return NextResponse.json({ error: "CoinGecko doesn't track this token on Solana." }, { status: 404 });
     }
-    console.error(e);
+    console.error(`twins ${address}: ${(e as Error).message}`);
     return NextResponse.json({ error: "Could not load data for this token right now." }, { status: 502 });
   }
 }

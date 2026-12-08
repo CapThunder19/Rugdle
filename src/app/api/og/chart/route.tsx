@@ -38,7 +38,7 @@ export async function GET(req: Request) {
     (
       <div style={{ width: SIZE, height: SIZE, display: "flex", flexDirection: "column", background: "#0a0c11", color: "#e9ecf3", fontFamily: "sans-serif" }}>
         <div style={{ display: "flex", flexDirection: "column", padding: "36px 40px 0" }}>
-          <div style={{ fontSize: 22, letterSpacing: 6, fontWeight: 800 }}>RUGDLE #{day}</div>
+          <div style={{ fontSize: 22, letterSpacing: 6, fontWeight: 800 }}>{`RUGDLE #${day}`}</div>
           <div style={{ fontSize: 40, fontWeight: 800, marginTop: 6 }}>
             {reveal ? `It was a ${token.outcome.toUpperCase()}` : `Token ${SLOTS[slot]}: rug or rocket?`}
           </div>

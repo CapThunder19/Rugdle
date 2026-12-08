@@ -79,8 +79,14 @@ export function Chart({ series, volume, totalHours, outcome }: Props) {
       {revealed && guide(0.1, "−90%", COLORS.rug)}
 
       <line x1={x(SNAPSHOT - 1)} x2={x(SNAPSHOT - 1)} y1={PAD.t} y2={H - PAD.b} stroke="var(--fg)" strokeWidth={1} opacity={0.35} />
-      <text x={x(SNAPSHOT - 1) - 6} y={PAD.t + 10} fill="var(--muted)" fontSize={11} textAnchor="end">
-        48h · you decide here
+      <text
+        x={x(SNAPSHOT - 1) + (revealed ? 6 : -6)}
+        y={PAD.t + 10}
+        fill="var(--muted)"
+        fontSize={11}
+        textAnchor={revealed ? "start" : "end"}
+      >
+        {revealed ? "48h · the call" : "48h · you decide here"}
       </text>
 
       <path d={path(0, SNAPSHOT)} fill="none" stroke="var(--fg)" strokeWidth={2} strokeLinejoin="round" />

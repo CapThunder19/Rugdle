@@ -12,7 +12,8 @@
     "data:collect": "node scripts/collect.ts",
     "data:build": "node scripts/build-dataset.ts",
     "commit:days": "node scripts/commit-days.ts",
-    "commit:keypair": "node scripts/commit-days.ts --new-keypair"
+    "commit:keypair": "node scripts/commit-days.ts --new-keypair",
+    "data:all": "npm run data:probe && npm run data:collect && npm run data:build"
   },
   "dependencies": {
     "@solana/wallet-adapter-base": "^0.9.28",

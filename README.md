@@ -2,56 +2,85 @@
 
 # 🪦🚀 Rugdle
 
-**Learn from thousands of dead tokens, so you don't become one.**
+### Learn from thousands of dead tokens, so you don't become one.
 
-A daily game built on real Solana token history, plus a **Twins** check that shows what actually happened to past tokens that looked like the one you're about to buy.
+A daily guessing game built on real Solana token history, plus **Twins**: a check that shows what actually happened to past tokens that looked like the one you're about to buy.
 
-Built for **Long Tail: a CoinGecko API Hackathon on Solana** · Consumer Apps track
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Solana](https://img.shields.io/badge/Solana-devnet-9945FF?logo=solana&logoColor=white)](https://solana.com)
+[![Data: CoinGecko](https://img.shields.io/badge/Data-CoinGecko%20API-8DC63F)](https://www.coingecko.com/en/api)
+[![Tests](https://img.shields.io/badge/tests-16%20passing-brightgreen)](#testing)
+
+**Long Tail: a CoinGecko API Hackathon on Solana** · Consumer Apps track
+
+[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Getting started](#getting-started) · [Architecture](#architecture)
 
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/play.png" width="49%" alt="A token frozen 48 hours after launch" />
-  <img src="docs/screenshots/reveal.png" width="49%" alt="The reveal: what actually happened" />
+  <img src="docs/screenshots/play.png" width="49%" alt="A real token, frozen 48 hours after launch" />
+  <img src="docs/screenshots/reveal.png" width="49%" alt="The reveal: what actually happened next" />
 </p>
 
 ---
 
-## The problem
+## Overview
 
-Thousands of tokens launch on Solana every day. Most collapse, a few explode, and new users can't tell which is which. History would be the best teacher, but dead tokens drop off screeners, so nobody learns from them. Risk scanners hand out risk scores, but nobody can check what the scores are based on.
+Thousands of tokens launch on Solana every day. Most collapse, a few explode, and new users have no way to tell them apart. History is the best teacher, but dead tokens disappear from screeners, so the lessons disappear with them. Risk scanners hand out scores, but nobody can check what those scores are based on.
 
-## What Rugdle does
+**Rugdle turns that history into a game.** Every day, players see five real tokens exactly as they looked 48 hours after launch, with names hidden, and call what happened next. Then the chart plays forward and shows the truth.
 
-### 1. The daily game
-- Every day: **5 real Solana tokens** that launched in the past few weeks, names hidden.
-- You see each one **48 hours after launch**: price chart, volume, market cap, holders, holder growth and mint/freeze authority.
-- Call it: **🚀 Rocket**, **🪦 Rug** or **😐 Neither**.
-- The chart then plays forward through the next 7 days, and Rugdle points out **the tell**: the 48h signal that best fit what really happened.
-- Share your grid: `Rugdle #12 4/5 🟩🟩🟥🟩🟩`. You're also scored against a lazy "always Rug" guesser, so you know whether you beat a strategy that takes no skill.
+| | |
+|---|---|
+| **Real data, no survivorship bias** | 941 Solana launches from Nov 8–29, 2026, dead tokens included, all from CoinGecko's onchain API |
+| **Honest scoring** | Each player is scored against an "always Rug" strategy that takes no skill |
+| **Provably fair** | Each day's answer hash is posted on Solana before the day begins |
+| **Useful beyond the game** | Twins applies the same 48-hour profile to any live token |
 
-### Built like a daily game
-- **How to play** on first visit, **keyboard play** (`1` `2` `3` to call, `←` `→` to switch tokens, `Enter` to reveal)
-- **Dramatic reveal**: tokens flip open one by one, verdict stamps (RUGGED / MOONED), live score, confetti on a perfect 5/5
-- **Stats**: streaks, max streak, score distribution, countdown to the next Rugdle
-- **"Why it matters"** tips on every fact, so players learn what each signal means
-- **Archive** of past days for practice (doesn't affect streaks) and a **Verify** page that recomputes the answer hash in your browser
+## Features
 
-### 2. Twins
-Paste any young Solana token. Rugdle computes its 48-hour profile from live CoinGecko data, finds the historical launches that looked most like it, and reports what happened to them next to the base rate across all launches:
+### 🎮 The daily game
+- **Five real tokens a day**, frozen at the 48-hour mark: price chart, volume, market cap, holders, holder growth and mint/freeze authority.
+- **Three calls:** 🚀 **Rocket**, 🪦 **Rug** or 😐 **Neither**.
+- **A staged reveal:** each chart plays forward through the next 7 days, with RUGGED / MOONED stamps and confetti on a perfect 5/5.
+- **The tell:** after each reveal, Rugdle points out the 48-hour signal that best fit what really happened. For example: *"Holders at 48h: 93. For comparison, typical for rockets 300, rugs 1,178, the rest 476."*
+- **A shareable result:** `Rugdle #12 4/5 🟩🟩🟥🟩🟩`.
+- **Built like a daily game:**
+  - a first-visit tutorial and keyboard play (`1` `2` `3` to call, `←` `→` to move, `Enter` to reveal)
+  - streaks and a score distribution
+  - a countdown to the next puzzle
+  - "why it matters" tips on every fact
+  - an archive of past days for practice
 
-> *Of 412 past tokens that looked like this one at 48 hours, 81% fell 90% or more within 7 days.*
+### 🔍 Twins
+Paste the address of any young Solana token. Rugdle builds its 48-hour profile from live CoinGecko data, finds the historical launches that looked most like it, and reports what happened to them next to the base rate across all launches.
 
-Other tools give you a made-up score. Rugdle shows **what actually happened**, with the sample size, and answers *"not enough history"* when fewer than 30 past tokens are close enough.
+Twins always shows how many past tokens matched. When fewer than **30** are close enough, it says **"not enough history"** rather than guessing.
 
-### 3. Provably fair, playable in your feed
-- **Answers are fixed in advance**: each day's answer hash is posted on Solana before the day starts, and the salt is published after it ends.
-- **Lock your guesses** on Solana with your wallet before you reveal.
-- **Blink**: every token can be played straight from an X post.
+### ⛓️ Built on Solana
+- **Answer commitments:** each day's answer hash is posted as a memo before the day starts, and the answers are published after it ends.
+- **Guess locks:** players can sign their calls onchain with their wallet before the reveal.
+- **Blinks:** any token can be played straight from an X post through Solana Actions.
+- **A Verify page** recomputes the hash in your browser and links to the memo on Solana Explorer.
 
-## Rules
+## Screenshots
 
-Measured on hourly closes from the price at the **48-hour mark (T0)**, over the following **7 days**:
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/how-to-play.png" alt="How to play" /><br/><sub><b>How to play:</b> a first-visit tutorial</sub></td>
+    <td width="50%"><img src="docs/screenshots/calls-in.png" alt="All calls made" /><br/><sub><b>Calls in:</b> ready to lock on Solana and reveal</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/twins.png" alt="Twins" /><br/><sub><b>Twins:</b> what happened to past tokens that looked like this one</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/mobile.png" width="55%" alt="Mobile" /><br/><sub><b>Mobile:</b> fully responsive</sub></td>
+  </tr>
+</table>
+
+## How it works
+
+### Outcome rules
+Outcomes are measured on hourly closes, starting from the price at the **48-hour mark (T0)** and running for the following **7 days**:
 
 | Outcome | Definition |
 |---|---|
@@ -59,85 +88,127 @@ Measured on hourly closes from the price at the **48-hour mark (T0)**, over the 
 | 🪦 Rug | Never reached 2x, fell **90% or more** below T0, and ended the window still **85% or more** below it |
 | 😐 Neither | Everything else |
 
-Every day mixes all three outcomes (each 1–3 times), so the mix gives nothing away.
+Each day includes every outcome one to three times, so the mix of answers gives nothing away.
 
-## How CoinGecko API is used
+### The dataset
 
-CoinGecko data is the whole product: every chart, fact, answer and Twins number comes from it.
+| | |
+|---|---|
+| Tokens | **941** Solana launches (175 rockets · 92 rugs · 674 neither) |
+| Launch window | Nov 8 – Nov 29, 2026, across every DEX |
+| Sampling | By launch age and holder count, never by current volume, so tokens that later died stay in the sample |
+| Launch point | Each token's earliest pool, with price history stitched across its launchpad pool and graduation pool |
+| Minimum activity | At least $10k of trading volume in the first 48 hours |
+| Puzzle pool | 745 tokens with complete facts, about six weeks of daily puzzles |
+
+The dataset is committed at [`data/dataset.json`](data/dataset.json), so the game runs without an API key.
+
+### No look-ahead
+Every feature is computed only from data before T0. A unit test changes every price after T0 and checks that no feature changes. `/api/puzzle` sends only pre-T0 data, so answers never reach the browser before a player submits their calls.
+
+### Does Twins work?
+Twins uses a nearest-neighbour model over 10 standardised features. It was evaluated with leave-one-out on the full dataset (`npm run data:evaluate`):
+
+| Metric | Twins | Base rate |
+|---|---|---|
+| Brier score (lower is better) | **0.344** | 0.411 |
+| Coverage (enough history to answer) | 65% | 100% |
+| Rug share among twins: real rugs vs other tokens | **23%** vs 6% | — |
+| Rocket share among twins: real rockets vs other tokens | **23%** vs 17% | — |
+
+Twins is clearly better than the base rate at spotting rugs, and only somewhat better at spotting rockets. It reports what happened to similar tokens. It does not predict what a given token will do.
+
+## CoinGecko API usage
+
+CoinGecko is the source of every chart, fact, answer and Twins number in Rugdle.
 
 | Endpoint | Used for |
 |---|---|
-| `GET /onchain/pools/megafilter` | Sampling launches by age (`pool_created_hour_min/max`) and `holder_count_min`. Holder counts don't drop when a token dies, so dead tokens stay in the sample and the base rates stay honest |
-| `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour` | Hourly price and volume from launch through T0 + 7 days, for both the launchpad pool and the post-graduation pool, stitched into one series |
-| `GET /onchain/networks/solana/tokens/{address}/info` | Mint and freeze authority, launchpad graduation time and destination pool, plus holders, top-10 share, dev holdings and GT Score for Twins |
-| `GET /onchain/networks/solana/tokens/{address}/holders_chart` | Holder count at 48h and holder growth on day 2 |
-| `GET /onchain/networks/solana/tokens/{address}/pools` | Finding a live token's launch pool and supply for Twins |
+| `GET /onchain/pools/megafilter` | Sampling launches by age (`pool_created_hour_min/max`) and `holder_count_min`. Holder counts don't drop when a token dies, which keeps dead tokens in the sample. |
+| `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour` | Hourly price and volume from launch to T0 + 7 days, for both the launchpad pool and the graduation pool |
+| `GET /onchain/networks/solana/tokens/{address}/info` | Mint and freeze authority, launchpad graduation time and destination pool, and holder data |
+| `GET /onchain/networks/solana/tokens/{address}/holders_chart` | Holder count at 48 hours and holder growth on day 2 |
+| `GET /onchain/networks/solana/tokens/{address}/pools` | Finding each token's launch pool and supply, for the dataset and for live Twins |
 
-**Look-ahead safety:** every feature is computed only from data before T0, and a unit test checks that changing prices after T0 leaves the features unchanged.
+## Solana usage
 
-## How Solana is used
+> Answer commitments for days **#9 to #29** are live on Solana devnet. They were posted by the game authority [`FCD68N6bjCPn3SGVqmq7YiXbhekzm48HmwjQ8c9Y4KUq`](https://explorer.solana.com/address/FCD68N6bjCPn3SGVqmq7YiXbhekzm48HmwjQ8c9Y4KUq?cluster=devnet) before each day began. Every signature is listed in [`data/commitments.json`](data/commitments.json).
 
-> Answer commitments for days **#9 to #29** are live on Solana devnet, posted from the game authority `FCD68N6bjCPn3SGVqmq7YiXbhekzm48HmwjQ8c9Y4KUq` before each day began. Signatures are in [`data/commitments.json`](data/commitments.json), and the in-app **Verify** page checks them.
-
-| Feature | How |
+| Feature | Implementation |
 |---|---|
-| Answer commitments | `scripts/commit-days.ts` posts `rugdle:v1:answers:<day>:<sha256>` with the Memo program **before** each day starts. After the day ends, `/api/commitment?day=N` publishes the preimage (token ids, answers, salt) so anyone can recompute the hash |
-| Guess locks | Players sign a memo `rugdle:v1:lock:<day>:<guesses>` from their wallet (Wallet Standard: Phantom, Solflare, Backpack…) before the reveal |
-| Blinks | `/actions.json` + `/api/actions/play` implement the Solana Actions spec. Each call is a memo transaction, and a chained action reveals the answer |
+| Answer commitments | `scripts/commit-days.ts` posts `rugdle:v1:answers:<day>:<sha256>` with the Memo program before each day starts. Once the day ends, `/api/commitment?day=N` publishes the preimage (token ids, answers and salt), so anyone can recompute the hash. |
+| Guess locks | Players sign a memo, `rugdle:v1:lock:<day>:<guesses>`, from their wallet before the reveal. Works with Wallet Standard wallets such as Phantom, Solflare and Backpack. |
+| Blinks | `/actions.json` and `/api/actions/play` implement the Solana Actions spec. Each call is a memo transaction, and a chained action reveals the answer. |
 
 ## Architecture
 
 ```
-scripts/collect.ts        CoinGecko → data/raw/ (cached, resumable)          ┐
-scripts/build-dataset.ts  raw → features at T0 + 7-day labels → data/dataset.json ├ offline pipeline
-scripts/commit-days.ts    daily answer hashes → Solana memos                 ┘
+┌─────────────────────── offline pipeline ───────────────────────┐
+│ scripts/collect.ts        CoinGecko → data/raw/ (cached, resumable)
+│ scripts/build-dataset.ts  features at T0 + 7-day labels → data/dataset.json
+│ scripts/commit-days.ts    daily answer hashes → Solana memos
+└────────────────────────────────────────────────────────────────┘
 
-src/lib/features.ts       stitching, features, outcome rules (pure, tested)
-src/lib/twins.ts          standardised nearest neighbours, calibrated radius
-src/lib/puzzles.ts        HMAC-seeded daily selection, commitments (tested)
-src/app/api/*             puzzle (no answers), reveal, commitment, twins (live), Blink actions, OG chart
-src/app/*                 game, Twins, How it works
+src/lib/features.ts     candle stitching, features, outcome rules (pure, tested)
+src/lib/twins.ts        standardised nearest neighbours, calibrated radius
+src/lib/puzzles.ts      HMAC-seeded daily selection and commitments (tested)
+src/lib/tells.ts        the 48-hour signal shown after each reveal
+src/app/api/*           puzzle, reveal, commitment, twins, Blink actions, OG chart image
+src/app/*               game, Twins, archive, verify, how it works
 ```
 
-Answers never reach the browser before you submit your calls: `/api/puzzle` only sends data from before T0.
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Solana Web3.js and Wallet Adapter · plain CSS. The scripts run directly on Node 24, with no build step.
 
 ## Getting started
 
-Requires Node.js 24+ (TypeScript scripts run natively, no build step).
+### Prerequisites
+- Node.js **24+**
+- A CoinGecko Pro API key (Analyst plan or above). It's needed only for Twins and for rebuilding the dataset; the daily game runs without one.
+
+### Install and run
 
 ```bash
 git clone https://github.com/CapThunder19/Rugdle.git
 cd Rugdle
 npm install
-cp .env.example .env.local      # add COINGECKO_API_KEY and a long random PUZZLE_SECRET
+cp .env.example .env.local   # then fill in the values below
+npm run dev                  # http://localhost:3000
 ```
 
-Build the dataset (about 10k API calls, roughly 30 minutes on an Analyst key):
+### Environment variables
 
-```bash
-npm run data:probe     # quick check that megafilter returns dead pools too
-npm run data:collect   # download launch histories into data/raw/
-npm run data:build     # write data/dataset.json
-```
+| Variable | Required | Purpose |
+|---|---|---|
+| `COINGECKO_API_KEY` | For Twins and the data scripts | CoinGecko Pro API key |
+| `PUZZLE_SECRET` | Yes | Seeds the daily selection and salts the commitments. Keep it private. |
+| `NEXT_PUBLIC_SOLANA_CLUSTER` | Yes | `devnet` or `mainnet-beta` |
+| `NEXT_PUBLIC_SOLANA_RPC` | No | Custom RPC endpoint |
+| `AUTHORITY_SECRET_KEY` | Scripts only | The wallet that posts answer commitments. Never deploy it. |
 
-Run the app:
+### Scripts
 
-```bash
-npm run dev            # http://localhost:3000
-npm test               # outcome rules, look-ahead safety, puzzle selection, commitments
-```
+| Command | Description |
+|---|---|
+| `npm run dev` / `build` / `start` | Run the app in development, build it, or serve the build |
+| `npm test` | Run the unit tests |
+| `npm run lint` | Run ESLint |
+| `npm run data:probe` | Quick check that megafilter returns dead pools |
+| `npm run data:collect` | Download launch histories into `data/raw/` (resumable) |
+| `npm run data:build` | Build `data/dataset.json` |
+| `npm run data:evaluate` | Evaluate Twins with leave-one-out |
+| `npm run commit:keypair` | Create an authority wallet for commitments |
+| `npm run commit:days -- --days=21` | Post answer commitments, starting tomorrow |
 
-Optional, to post answer commitments on Solana:
+Rebuilding the dataset takes about 10,000 API calls and roughly 30 minutes.
 
-```bash
-npm run commit:keypair         # create an authority wallet, put the secret in .env.local
-npm run commit:days -- --days=14
-```
+> ⚠️ Rebuilding `data/dataset.json` or changing `PUZZLE_SECRET` changes which tokens each day uses, so the answer hashes already posted will no longer match.
 
 <details>
-<summary>Troubleshooting: "Failed to load SWC binary" on Windows</summary>
+<summary><b>Troubleshooting:</b> "Failed to load SWC binary" on Windows</summary>
 
-Some Windows machines block Next.js's native compiler with Application Control. Rugdle includes the official WebAssembly build; point Next.js at it:
+<br/>
+
+Some Windows machines block Next.js's native compiler with Application Control. Rugdle includes the official WebAssembly build. To use it, point Next.js at it:
 
 ```powershell
 $env:NEXT_TEST_WASM_DIR = "$PWD\node_modules\@next\swc-wasm-nodejs"
@@ -145,18 +216,19 @@ npm run dev
 ```
 </details>
 
-## Environment variables
+## Testing
 
-| Variable | Purpose |
-|---|---|
-| `COINGECKO_API_KEY` | CoinGecko Pro API key (Analyst or above) |
-| `PUZZLE_SECRET` | Seeds daily selection and salts commitments. Keep it private |
-| `NEXT_PUBLIC_SOLANA_CLUSTER` | `devnet` or `mainnet-beta` |
-| `NEXT_PUBLIC_SOLANA_RPC` | Optional custom RPC |
-| `AUTHORITY_SECRET_KEY` | Wallet that posts answer commitments (scripts only) |
+```bash
+npm test
+```
 
-## Data attribution
+The 16 unit tests cover the outcome rules, candle stitching, look-ahead safety, the daily puzzle selection (no repeats across days, and every outcome appears each day) and the commitment hashes.
 
-Market, pool and holder data provided by [CoinGecko](https://www.coingecko.com/en/api).
+## Acknowledgements
 
-Rugdle is a learning tool, not financial advice. Past outcomes don't guarantee future ones.
+- Market, pool and holder data from [CoinGecko](https://www.coingecko.com/en/api).
+- Built for the [Long Tail hackathon](https://superteam.fun/earn/hackathon/long-tail) by CoinGecko and Superteam.
+
+## Disclaimer
+
+Rugdle is an educational tool, not financial advice. Past outcomes don't guarantee future results.

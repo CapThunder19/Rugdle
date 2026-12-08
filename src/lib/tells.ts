@@ -82,7 +82,8 @@ export function findTell(f: Features, outcome: Outcome, stats: FeatureStats, mea
   if (!best) return null;
   const v = f[best.k] as number;
   const meanText = DESCRIBE_MEAN[best.k]?.(means[outcome][best.k] as number);
-  const typical = meanText ? ` (typical for ${LABEL[outcome]}: ${meanText})` : "";
   const text = DESCRIBE[best.k](v);
+  // Don't print "+0% (typical: +0%)": only show the comparison when it adds something.
+  const typical = meanText && !text.includes(meanText) ? ` (typical for ${LABEL[outcome]}: ${meanText})` : "";
   return text.charAt(0).toUpperCase() + text.slice(1) + typical + ".";
 }

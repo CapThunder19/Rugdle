@@ -14,16 +14,7 @@ import type { Outcome } from "./features.ts";
 
 export const PUZZLE_SIZE = 5;
 export const OUTCOMES: Outcome[] = ["rug", "neither", "rocket"];
-/** Day #1 is 1 Dec 2026 (UTC). */
-export const EPOCH_MS = Date.UTC(2026, 11, 1);
-const DAY_MS = 86_400_000;
-
-export function dayNumber(now = Date.now()): number {
-  return Math.floor((now - EPOCH_MS) / DAY_MS) + 1;
-}
-export function dayStartMs(day: number): number {
-  return EPOCH_MS + (day - 1) * DAY_MS;
-}
+export { EPOCH_MS, dayNumber, dayStartMs } from "./days.ts";
 
 /** Deterministic pseudo-random stream from HMAC(secret, label). */
 function rng(secret: string, label: string) {

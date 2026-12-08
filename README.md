@@ -25,6 +25,13 @@ Thousands of tokens launch on Solana every day. Most collapse, a few explode, an
 - The chart then plays forward through the next 7 days, and Rugdle points out **the tell**: the 48h signal that best fit what really happened.
 - Share your grid: `Rugdle #12 4/5 🟩🟩🟥🟩🟩`. You're also scored against a lazy "always Rug" guesser, so you know whether you beat a strategy that takes no skill.
 
+### Built like a daily game
+- **How to play** on first visit, **keyboard play** (`1` `2` `3` to call, `←` `→` to switch tokens, `Enter` to reveal)
+- **Dramatic reveal**: tokens flip open one by one, verdict stamps (RUGGED / MOONED), live score, confetti on a perfect 5/5
+- **Stats**: streaks, max streak, score distribution, countdown to the next Rugdle
+- **"Why it matters"** tips on every fact, so players learn what each signal means
+- **Archive** of past days for practice (doesn't affect streaks) and a **Verify** page that recomputes the answer hash in your browser
+
 ### 2. Twins
 Paste any young Solana token. Rugdle computes its 48-hour profile from live CoinGecko data, finds the historical launches that looked most like it, and reports what happened to them next to the base rate across all launches:
 

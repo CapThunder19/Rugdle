@@ -82,7 +82,11 @@ function TwinsResult({ r }: { r: Result }) {
   const head = (
     <header className="card-head">
       <h2>
-        {r.token.image && <img src={r.token.image} alt="" className="token-img" />}
+        {r.token.image && (
+          // External token logo from CoinGecko.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={r.token.image} alt="" className="token-img" />
+        )}
         {r.token.name} <span className="muted">${r.token.symbol}</span>
       </h2>
       <span className="muted">Launched {r.ageHours < 48 ? `${r.ageHours} hours` : `${Math.floor(r.ageHours / 24)} days`} ago</span>
